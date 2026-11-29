@@ -41,9 +41,19 @@
 | `app-bricks-examples` | — | — | `0.14.0rc3` (example apps, app.yaml patterns) |
 | `arduino-uno-q-usb-fix` (Psalmustrack) | — | — | `v1.0.0` (third-party host-mode service) |
 | `vscode-arduino-app-cli` (linucs) | — | — | `v0.1.2` (third-party VS Code wrapper for arduino-app-cli) |
+| `arduino-deb-images` | image build at its date (match by date) | — | `main` 2 Nov 2026 (debos recipes, overlays, adbd gadget, openocd reset scripts) |
+| `arduino-deb-images_lucarin91-fork` | — | — | older fork (to Dec 2025), branch with the adbd-restart patch |
+| `qcom-deb-images_qualcomm-linux` | — | — | upstream Qualcomm debos recipes the Arduino ones fork from |
+| `Arduino_RPClite` (MCU msgpack-RPC, dependency of RouterBridge) | per RouterBridge `library.properties` | — | newest tag |
+| `remoteocd` (MCU flashing wrapper over OpenOCD: local/adb/ssh) | — | — | newest tag |
+| `arduino-cli` (sketch compile/upload, used by app-cli; pinned in app-cli `go.mod`) | see app-cli `go.mod` at its tag | — | — |
+| `arduino-app-lab` (desktop App Lab source) | `0.10.0` | — | `0.11.0` |
+| `qdl_linux-msm`, `qdl-packing` (EDL flashing tool used by flasher-cli) | — | — | — |
+| `adbd` (arduino/adbd, 2017, older boards, **not** what UNO Q runs; UNO Q uses Debian `android-platform-tools` adbd, see `arduino-deb-images`) | — | — | — |
 
 The "likely" column is by release date. **Confirm on the board before relying on it.**
 
+- `extracts/armbian_uno-q/`: every UNO Q (qrb2210) file from `armbian/build` (board config, kernel config, 59 kernel patches incl. Qualcomm USB/ANX7625 ones); `SOURCE.txt` has the commit.
 - `extracts/` holds the relevant parts of the kernel and Zephyr repos (quick to read; the full trees are in `big/`):
   - Arduino's Zephyr fork at `zephyr-arduino-v4.2.0` (our core) and `v4.4.2` (core 1.1.0): UNO Q board files, STM32U5 dts, UART/SPI/IWDG drivers, W5500 driver;
   - Arduino's kernel `linux-qcom` branch `qcom-v7.0.0-unoq`: UNO Q / QCM2290 device trees, pm4125, DWC3, Type-C core + UCSI + qcom TCPM, USB roles, ANX7625, gadget f_fs/u_serial/acm/ncm/rndis, qcom usb vbus regulator, qcom power supply drivers, plus the git log of those paths.
@@ -152,6 +162,15 @@ Rejected options **[history]**:
   4. Repeat after unplugging and re-plugging.
 - Record `/sys/class/typec/port0/*`, the debugfs `mode` file and `dmesg | grep -iE "dwc3|typec|anx|ucsi"` before and after.
 - Since adb is down on a VIN boot, write those to a log file from the service and read it after a USB-first boot.
+
+**[verified, official image recipes `repos/arduino-deb-images`, file `overlay-debs/android-platform-tools/android-platform-tools_34.0.5-12arduino1.debdiff`] Who sets up the USB device side:**
+- `adbd.service` (from the Debian `android-platform-tools` package, patched by Arduino) runs `adbd`, then `ExecStartPost=…/adbd-usb-gadget activate` (writes the UDC name to configfs `…/UDC`, which binds the gadget to DWC3), and `ExecStopPost=…/adbd-usb-gadget reset`. Arduino added `Restart=always`, `RestartSec=1`.
+- `adbd-usb-gadget` builds one configfs gadget: VID `0x2341`, PID `0x0078` ("UNO Q - <hostname>"), functions `ffs.adb` (adb) **and `acm.GS0`**. So **`/dev/ttyGS0` (the USB serial the router monitor uses, §6) exists only as part of this adb gadget.**
+- Arduino patch `adbd-restart-usb.patch`: on any USB transport error adbd calls `exit(1)`, and systemd restarts it (re-creating and re-binding the gadget).
+- **Consequence for U1:** switching DWC3 to `device` is not enough by itself if the gadget was bound while DWC3 was host. After `echo device > …/mode`, run `systemctl restart adbd` (re-runs `activate`), then check `cat /sys/kernel/config/usb_gadget/*/UDC` is not empty. **[inferred]** Order in the boot service: set `device` → restart adbd → log `UDC`, `data_role`, `dmesg`.
+- The `lucarin91/patch-adbd-usb-restart` branch in `repos/arduino-deb-images_lucarin91-fork` holds the original commit of that patch (Dec 2025).
+
+**[verified, Armbian `extracts/armbian_uno-q/`] Related kernel patch, not in Arduino's kernel:** `0025-DONOTUPSTREAM-anx7625-Support-USB-if-no-display.patch` (Loic Poulain, Qualcomm, Jul 2025) keeps ANX7625 USB-C role handling working when no DP/eDP is used. Arduino's `qcom-v7.0.0-unoq` has its own Type-C commits instead (`275fdddcf` minimal Type-C support, `32e6bf69d` don't crash if Type-C port is not used, `d1218222c` PD disable detection). Read both if U1 fails; they show how the ANX7625 decides the role.
 
 ---
 
@@ -456,6 +475,9 @@ Carried-in repo layout: `README.md`, this file, `bundles/` (git bundles, some sp
 | `repos/app-bricks-examples` | Official example apps | app.yaml and brick patterns |
 | `repos/arduino-uno-q-usb-fix` | Third-party host-mode service | reference for a USB role service (U1 does the opposite) |
 | `repos/vscode-arduino-app-cli` | Third-party VS Code extension | alternative to `vscode/` scripts |
+| `repos/arduino-deb-images` | Official UNO Q Debian image recipes (debos) + overlays | what is in the rootfs: adbd gadget (`overlay-debs/android-platform-tools/*.debdiff`), `/opt/openocd/bin/arduino-reset.sh`, udev rules, docker config, partition sizes |
+| `repos/Arduino_RPClite`, `repos/remoteocd`, `repos/arduino-cli`, `repos/arduino-app-lab`, `repos/qdl_linux-msm`, `repos/qdl-packing`, `repos/qcom-deb-images_qualcomm-linux`, `repos/arduino-deb-images_lucarin91-fork`, `repos/adbd` | See §0 table | MCU RPC layer, MCU flashing, sketch build, App Lab desktop internals, EDL flashing, image history |
+| `extracts/armbian_uno-q` | Armbian UNO Q board support | alternative kernel patches (USB-C/ANX7625) |
 | `repos/servo_mvp_github` | Our app as on GitHub before the move inside: full history, all branches | what changed inside since then; old versions of any file |
 | `big/linux-qcom_…_since-2026-01-01.git` | Full kernel tree, branch `qcom-v7.0.0-unoq`, history since 1 Jan 2026 | any kernel file not in `extracts/` |
 | `big/arduino-zephyr_…v4.2.0…`, `…v4.4.2…` | Full Zephyr trees, history since 1 Jun 2025 | any Zephyr file not in `extracts/` |

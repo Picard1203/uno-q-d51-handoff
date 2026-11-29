@@ -13,7 +13,7 @@ bash tools/rebuild.sh            # Linux / macOS / Git Bash  -> ./D51_bundle
 powershell -ExecutionPolicy Bypass -File tools\rebuild.ps1   # Windows -> .\D51_bundle
 ```
 
-It joins split files, checks `SHA256SUMS`, clones every bundle into `D51_bundle/repos/`, and unpacks the big repos into `D51_bundle/big/`. Needs git and tar. About 1.5 GB download, about 2.3 GB more after rebuild.
+It joins split files, checks `SHA256SUMS`, clones every bundle into `D51_bundle/repos/`, and unpacks the big repos into `D51_bundle/big/`. Needs git and tar. About 2 GB download, about 3 GB more after rebuild.
 
 Manual, one repo: `cat bundles/NAME.bundle.part-* > NAME.bundle && git clone NAME.bundle NAME` (no `part-` files → just `git clone bundles/NAME.bundle NAME`).
 
@@ -34,4 +34,4 @@ Manual, one repo: `cat bundles/NAME.bundle.part-* > NAME.bundle && git clone NAM
 
 ## Bundled repos
 
-arduino-app-cli, arduino-router, Arduino_RouterBridge, arduino-router-bridge-py, app-bricks-py (full, incl. AI containers), app-bricks-examples, ArduinoCore-zephyr, ArduinoCore-API, Ethernet, arduino-flasher-cli, arduino-uno-q-usb-fix, vscode-arduino-app-cli, servo_mvp (GitHub history). All cloned 29 Nov 2026.
+arduino-app-cli, arduino-router, Arduino_RouterBridge, arduino-router-bridge-py, app-bricks-py (full, incl. AI containers), app-bricks-examples, ArduinoCore-zephyr, ArduinoCore-API, Ethernet, arduino-flasher-cli, arduino-uno-q-usb-fix, vscode-arduino-app-cli, servo_mvp (GitHub history), arduino-deb-images (official UNO Q image recipes) + lucarin91 fork, qcom-deb-images, Arduino_RPClite, remoteocd, arduino-cli, arduino-app-lab, qdl (linux-msm), qdl-packing, adbd (old). Plus `extracts/armbian_uno-q` (Armbian UNO Q board files and kernel patches). All fetched 29 Nov 2026.
