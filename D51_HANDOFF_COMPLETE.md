@@ -12,6 +12,25 @@
 
 ---
 
+## STATUS AT HANDOFF — read first (29 Nov 2026, evening)
+
+**What changed after most of this file was written:**
+- **Eyal has already flashed the new OS on the board** (29 Nov 2026), from an image downloaded outside. The "Our board (image 20260528-558)" columns in §0 and §9.1 now describe the **old** state. Confirm what the board runs now before anything else (step 1 below).
+- Not yet known: exact image build (expected 20261109-806), whether "preserve user partition" was used, whether the app's container images survived, whether App Lab desktop on the PC was updated to 0.11/0.12, and whether all boards or one were flashed.
+- Not yet done: the 5V pin measurement on VIN only (Q1), the U1 device-mode test (Q2), the relay fix (§9.3).
+
+**First steps on the new OS, in this order:**
+1. **Record versions (Q4):** `cat /etc/os-release`, `dpkg -l | grep -E "arduino|zephyr|android"`, `arduino-app-cli version`, `arduino-cli core list`. Compare with §9.1. Then `git checkout` the matching tags in `repos/`.
+2. **Containers (Q3/Q10) — the biggest migration risk.** `docker images`; `arduino-app-cli app list`. On the new OS, container images and models are downloaded at install or first start, which needs internet (§9.5). If the app's images are missing, the app cannot install or start inside. Then ask Eyal to bring them in: on a machine with Docker and internet outside, `docker pull` the exact image names/tags the app needs (read them from the app's brick config and `repos/app-bricks-py` at the matching `bricks/<version>` tag), `docker save -o images.tar …`, carry in, `docker load -i images.tar`, then `arduino-app-cli app install … --no-prepare` / `app start … --no-prepare`. Also check `Docker Root Dir` (`docker info`).
+3. **Relay fix before running the app (§9.3, Q7):** on the new Python Bridge, `call()` inside a `provide` handler raises `RuntimeError`. servo_mvp's relay calls `net_shutdown` from `_on_open`/`_on_rx` → `_drop(tell_mcu=True)`. Move that call to a worker thread. Check the inner code for any other nested call.
+4. **Sketch compile on core 1.1.0 (Q5, Q6):** Ethernet 2.0.2 `IPAddress` patch still needed? SpiRemap still applied after every `SPI.begin()` (§9.4)? Serial buffers are now 1024 (§9.2).
+5. **App Lab ↔ board:** App Lab 0.11+ needs app-cli 0.14 on the board (§9.5 item 4). If the PC still has App Lab 0.10, ask Eyal to carry in the 0.12 Windows installer. adb on the PC: §11.1 (App Lab ships adb r32.0.0; do not run two adb versions at once).
+6. **Then the D51 work:** Q1 measurement (§3.1), U1 test (§4, now including `systemctl restart adbd` after switching to device), fix C (§5), unattended recovery (§8), acceptance test (§10).
+
+**Things deliberately not in the bundle (ask Eyal if needed):** Google platform-tools (license; link in §11.1), the OS image and flasher-cli binary (already used outside), App Lab installer, container images (step 2), the full `docs-content` repo (multi-GB, mostly images; the text is in `docs/`), kernel history before 2026-01-01 and Zephyr history before 2025-06-01.
+
+**A step-by-step migration plan was not written.** The facts for it are §9 (what helps, what breaks, flashing facts, nine failure points). Since the OS is already flashed, use §9.5's failure points as a checklist against the board's current state instead.
+
 ## 0. How to use the bundle offline
 
 **Unpack first (once).** The carried-in repo stores each git repo as a git bundle (`bundles/*.bundle`, one file = whole repo with all branches, tags and history). Files over 95 MB are split into `*.part-aa`, `*.part-ab`… because GitHub refuses files over 100 MB. From the repo root:
@@ -27,7 +46,7 @@
 - `repos/` holds **complete clones with full git history**. `git tag`, `git log`, `git diff <old>..<new>` and `git checkout <tag>` all work offline. `app-bricks-py` is a full mirror including the AI container and model files.
 - **Pick the version that matches the board.** Run on the board: `dpkg -l | grep -E "arduino|zephyr"`, `arduino-app-cli version`, `arduino-cli core list`. Then `git checkout` the matching tag.
 
-| Repo (`repos/…`) | Our board (image 20260528-558), likely | Newest image 20261109-806, likely | Newest overall |
+| Repo (`repos/…`) | Our board before 29 Nov 2026 (image 20260528-558), likely | Newest image 20261109-806, likely | Newest overall |
 |---|---|---|---|
 | `arduino-app-cli` | `v0.11.0` | `v0.14.1` | `v0.15.0-rc.1` (unreleased; main has pre_stop hooks on stop #837, wait-for-stopped #803; **still no default-app retry**) |
 | `arduino-router` | `v0.9.0` | `v0.11.0` | `v0.11.0` |
@@ -260,7 +279,7 @@ Fixes:
 
 ### 9.1 Versions
 
-| Item | Our board (image 20260528-558) | Newest (image **20261109-806**, 9 Nov 2026) |
+| Item | Our board before 29 Nov 2026 (image 20260528-558) | Newest (image **20261109-806**, 9 Nov 2026) |
 |---|---|---|
 | arduino-app-cli | likely v0.11.0 (20 May) | v0.14.1 (5 Nov) |
 | arduino-router | likely v0.9.0 (7 May) | v0.11.0 (8 Sep) |
@@ -519,7 +538,7 @@ Carried-in repo layout: `README.md`, this file, `bundles/` (git bundles, some sp
 | Q7 | Does the inner relay or `mcu_log` call `Bridge.call()` / `provide()` from inside any handler? | Read the inner `python/app/relay/*.py` (§9.3) |
 | Q8 | Does the default app start on a VIN-only boot, and how long does it take? | Boot probe (§10 step 6) |
 | Q9 | Is adb running as root on the board? (affects `install -o arduino` in the sync script) | `adb shell id` |
-| Q10 | Can the app's container images be saved and loaded for offline installs? | `docker images`; `docker save` / `docker load` round-trip on a bench board |
+| Q10 | Are the app's container images on the board after the 29 Nov flash? If not, bring them in with `docker save`/`docker load` (see STATUS step 2) | `docker images`; `docker save` / `docker load` round-trip on a bench board |
 
 ---
 
