@@ -15,7 +15,7 @@
 ## STATUS AT HANDOFF — read first (29 Nov 2026, evening)
 
 **What changed after most of this file was written:**
-- **Eyal has already flashed the new OS on the board** (29 Nov 2026), from an image downloaded outside. The "Our board (image 20260528-558)" columns in §0 and §9.1 now describe the **old** state. Confirm what the board runs now before anything else (step 1 below).
+- **Eyal has already flashed the new OS on the board** (29 Nov 2026), from an image downloaded outside. The "Our board before 29 Nov 2026" columns in §0 and §9.1 now describe the **old** state. Confirm what the board runs now before anything else (step 1 below).
 - Not yet known: exact image build (expected 20261109-806), whether "preserve user partition" was used, whether the app's container images survived, whether App Lab desktop on the PC was updated to 0.11/0.12, and whether all boards or one were flashed.
 - Not yet done: the 5V pin measurement on VIN only (Q1), the U1 device-mode test (Q2), the relay fix (§9.3).
 
