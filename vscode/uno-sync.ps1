@@ -38,6 +38,10 @@
 .EXAMPLE
     .\uno-sync.ps1 -Root C:\work\servo_mvp -Path C:\work\servo_mvp\python\main.py
 
+.PARAMETER Adb
+    adb executable to use (default: 'adb' from PATH). Use the same adb.exe as
+    App Lab, or the newest platform-tools with App Lab closed. See md §11.
+
 .EXAMPLE
     .\uno-sync.ps1 -Root C:\work\servo_mvp -All -Restart
 #>
@@ -49,7 +53,8 @@ param(
     [string]$RemoteRoot = '/home/arduino/ArduinoApps/servo_mvp',
     [string]$Serial = '',
     [switch]$Restart,
-    [string]$AppId = 'user:servo_mvp'
+    [string]$AppId = 'user:servo_mvp',
+    [string]$Adb = 'adb'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -86,7 +91,7 @@ function Invoke-AdbShell {
     #>
     param([Parameter(Mandatory = $true)][string]$Command)
     $adbArgs = (Get-AdbArgs) + @('shell', $Command)
-    $out = & adb @adbArgs 2>&1
+    $out = & $Adb @adbArgs 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw "adb shell failed ($LASTEXITCODE): $Command`n$out"
     }
@@ -139,7 +144,7 @@ function Copy-OneFile {
 
     $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($localFull))
     $adbArgs = (Get-AdbArgs) + @('shell', "base64 -d -i > $qFile")
-    $out = $b64 | & adb @adbArgs 2>&1
+    $out = $b64 | & $Adb @adbArgs 2>&1
     if ($LASTEXITCODE -ne 0) { throw "write failed for $relative`n$out" }
 
     # Verify: compare sizes (cheap and catches truncated writes).
@@ -151,9 +156,34 @@ function Copy-OneFile {
     Write-Host "ok  $relative  ($localSize bytes)"
 }
 
+function Test-AdbVersions {
+    <#
+    .SYNOPSIS  Warns when more than one adb build is in use on this PC.
+    .DESCRIPTION
+        Only one adb server (TCP 5037) runs at a time. If a client of another
+        version connects, it kills the server and starts its own, which drops
+        the other tool's connection ("adb server version (..) doesn't match
+        this client (..); killing..."). App Lab ships its own old adb (r32.0.0).
+    .OUTPUTS   [void]
+    #>
+    $mine = (Get-Command $Adb -ErrorAction SilentlyContinue).Source
+    if (-not $mine) { throw "adb not found: '$Adb'. Pass -Adb <full path to adb.exe> or add platform-tools to PATH." }
+    $ver = ((& $Adb version 2>&1 | Select-Object -First 2) -join ' ').Trim()
+    Write-Host "adb: $mine  ($ver)"
+    $running = @(Get-Process -Name adb -ErrorAction SilentlyContinue | ForEach-Object { $_.Path } | Where-Object { $_ } | Sort-Object -Unique)
+    $others = @($running | Where-Object { $_ -ne $mine })
+    if ($others.Count -gt 0) {
+        Write-Warning ("Another adb is running: " + ($others -join ', ') + ". " +
+            "Running this script will restart the adb server and drop that tool's connection (e.g. App Lab). " +
+            "Close App Lab, or run this script with -Adb pointing at the same adb.exe.")
+    }
+}
+
 # --- main ---------------------------------------------------------------------
 
-$state = (& adb @(Get-AdbArgs) get-state 2>&1 | Out-String).Trim()
+Test-AdbVersions
+
+$state = (& $Adb @(Get-AdbArgs) get-state 2>&1 | Out-String).Trim()
 if ($state -ne 'device') {
     throw "No board in adb device state (adb get-state: '$state'). Check the USB-C cable and 'adb devices'."
 }

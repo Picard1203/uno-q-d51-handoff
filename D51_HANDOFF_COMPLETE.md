@@ -430,6 +430,21 @@ Creating files with `install -o arduino` is what avoids the SSHFS permission pro
 
 The bundle's `vscode/` folder has `uno-sync.ps1` (same commands, sync one file or all, verify by size, optional restart), `tasks.json` and keybindings. **Untested**: written without a Windows PC or a board. Test steps are in `vscode/README.md`. App Lab itself edits the files on the board, so git on the PC can drift. The sync script keeps the PC as the source of truth.
 
+### 11.1 adb on the PC: version, updating, and the App Lab clash
+
+- **[verified, `repos/arduino-app-lab` `standalone-apps/app-lab-desktop/internal/board/download_resources.sh`]** App Lab desktop bundles its **own adb, `r32.0.0`** (platform-tools from 2021). It takes the newest `adb` tool from Arduino's package index, which is r32.0.0 for every OS; on Windows the file is `adb_r32.0.0-windows.zip` in the App Lab resources.
+- **[verified, `repos/ArduinoCore-zephyr` `platform.txt`]** Sketch upload from Arduino tools also uses an `adb` tool: `remoteocd upload --adb-path "{runtime.tools.adb.path}/adb" …`.
+- **The clash [verified adb behaviour; not yet seen on our PC]:** only one adb server runs per PC (TCP port 5037). When an adb client of a different version connects, it prints `adb server version (X) doesn't match this client (Y); killing...`, kills the running server and starts its own. Whatever was connected through the old server (App Lab's board link, an `adb forward`, a running `adb logcat`/`shell`) drops. Symptom: App Lab loses the board every time a VS Code task runs, or the other way round.
+- **Pick one of two setups (do not mix):**
+  1. **Use App Lab's adb everywhere.** Find it: with App Lab running and connected, run in PowerShell `Get-Process adb | Select-Object Path`. Pass that path to the script: `uno-sync.ps1 -Adb "<that path>"`, and put the same path in the `"command"` of the adb tasks in `tasks.json` (they call plain `adb` from PATH). No clash, but you stay on r32.0.0.
+  2. **Use the newest platform-tools, with App Lab closed while syncing.** Unzip it to a fixed folder (example `C:\tools\platform-tools`), put that folder first in PATH, run `adb kill-server` once, then `adb version` to confirm. Opening App Lab later restarts its own server; run `adb kill-server` before going back to the scripts.
+- `uno-sync.ps1` prints which adb and version it uses, and **warns if another adb.exe is running** (checks `Get-Process adb` paths). It has an `-Adb <path>` option.
+- **Updating adb inside (no internet):**
+  - Eyal downloads Google's fixed link outside: `https://dl.google.com/android/repository/platform-tools-latest-windows.zip` (always the newest; newest listed on 29 Nov 2026: 37.0.2, canary, November 2026). It is not in the handoff repo because Google's SDK license does not allow redistributing it.
+  - Inside: close App Lab, `adb kill-server`, replace the whole `platform-tools` folder (not only `adb.exe`: it needs `AdbWinApi.dll` and `AdbWinUsbApi.dll` next to it), then `adb version` and `adb devices`.
+  - New adb works with old devices (backward compatible). The board side (adbd from Debian `android-platform-tools` 34.0.5, §4) does not need to match the PC version.
+- **USB driver:** platform-tools does not include a Windows USB driver. If Device Manager shows the board without a driver, that is separate from the adb version.
+
 ---
 
 ## 12. Quick facts reference [verified unless marked]

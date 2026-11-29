@@ -33,3 +33,7 @@ The script was written without a Windows machine or a board available. Test it o
 3. `-All -Restart`, then check the UI.
 
 If step 1 fails with "Operation not permitted" on `install -o arduino`, the adb shell is not root on this image. Remove `-o arduino -g arduino` from the two `install` lines; files will then be owned by whatever user adb runs as.
+
+## adb version (read before first use)
+
+App Lab ships its own old adb (r32.0.0). Two different adb versions on one PC kill each other's server and drop connections. Either run the script with `-Adb <App Lab's adb.exe path>` (find it with `Get-Process adb | Select-Object Path` while App Lab is connected), or use the newest platform-tools and close App Lab while syncing. The script warns when another adb.exe is running. Details: `D51_HANDOFF_COMPLETE.md` §11.1.
