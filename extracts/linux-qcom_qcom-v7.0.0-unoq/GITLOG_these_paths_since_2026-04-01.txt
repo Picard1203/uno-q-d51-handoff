@@ -1,0 +1,11 @@
+2026-03-18 122c2c22d Riccardo Mereu arm64: dts: qcom: imola: add support for media carrier board
+2026-04-14 be8907a59 Martino Facchin drm: anx7625: set I2S input stream as right justified
+2025-09-12 d89b79e74 Srinivas Kandagatla anx7625: allow 32 bit format
+2026-02-15 32e6bf69d Loic Poulain drm: bridge: anx7625: don't crash if Type-C port is not used
+2026-02-11 d1218222c Dmitry Baryshkov drm: bridge: anx7625: correctly detect if PD can be disabled
+2026-01-21 00ecaa77a Dmitry Baryshkov drm: bridge: anx7625: implement message sending
+2026-01-21 275fdddcf Dmitry Baryshkov drm: bridge: anx7625: implement minimal Type-C support
+2026-04-12 028ef9c96 Linus Torvalds Linux 7.0
+2026-04-07 5a1140404 Nathan Rebello usb: typec: ucsi: skip connector validation before init
+2026-04-05 591cd656a Linus Torvalds Linux 7.0-rc7
+2026-04-05 10b76a429 Linus Torvalds Merge tag 'x86-urgent-2026-04-05' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip

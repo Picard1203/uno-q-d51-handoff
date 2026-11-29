@@ -1,0 +1,17 @@
+2026-10-19 dc170bd Merge pull request #75 from arduino-libraries/ver_0_4_4_rc
+2026-10-15 1e715a5 fix: tcp/udp read() doc: rev license headers impr: UPDATE_THREAD_STACK_SIZE increased to 4k
+2026-09-22 8e4c828 ver: 0.4.4
+2026-09-22 f7e4742 Merge branch 'helper_clss_revamp' into ver_0_4_4_rc
+2026-09-22 2b3fc6d Merge remote-tracking branch 'origin/77-limited-stack-space-defined-in-bridgeh-causing-problems-with-zephyr-networking-server-sockets' into ver_0_4_4_rc
+2026-09-22 bfdd5b6 examples: udp tests warning
+2026-09-21 f201302 impr: increase UPDATE_THREAD_STACK_SIZE
+2026-08-04 9fa79d8 mod: tcp client can close server
+2026-07-28 4387c60 Merge pull request #74 from arduino-libraries/fix_read
+2026-07-21 e2f791b fix: tcp_client and udp_bridge read returning rand char on fail
+2026-07-28 b8ec5b4 Merge pull request #73 from facchinm/fix_tcp_server
+2026-07-17 ea8e0ce tcp_client: close connection on failed write()
+2026-07-16 b38f7a4 tcp_server: allow a client to signal its status
+2026-06-23 d681b87 Merge pull request #71 from arduino-libraries/ver_0_4_3_rc
+2026-06-22 b211e14 ver: 0 4 3
+2026-06-22 c1c93da Merge pull request #70 from arduino-libraries/fix_tcp_udp_client
+2026-06-18 109ef1d fix: TCP and UDP clients ask for more bytes the Bridge can handle

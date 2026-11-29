@@ -1,0 +1,6 @@
+[
+  { "key": "ctrl+alt+s", "command": "workbench.action.tasks.runTask", "args": "UNO: sync current file" },
+  { "key": "ctrl+alt+a", "command": "workbench.action.tasks.runTask", "args": "UNO: sync all + restart app" },
+  { "key": "ctrl+alt+r", "command": "workbench.action.tasks.runTask", "args": "UNO: restart app" },
+  { "key": "ctrl+alt+l", "command": "workbench.action.tasks.runTask", "args": "UNO: app logs" }
+]

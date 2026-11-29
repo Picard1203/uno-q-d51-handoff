@@ -1,0 +1,26 @@
+== 0.55.2
+  projects:
+    - name: zephyr
+      remote: arduino
+      revision: zephyr-arduino-v4.2.0
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - littlefs
+          - tinycrypt
+          - mbedtls
+          - segger
+== 1.1.0
+  projects:
+    - name: zephyr
+      remote: arduino
+      revision: zephyr-arduino-v4.4.2
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - littlefs
+          - tinycrypt
+          - mbedtls
+          - tf-psa-crypto

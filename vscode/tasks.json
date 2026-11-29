@@ -1,0 +1,66 @@
+{
+  // Put this file in <project>/.vscode/tasks.json and uno-sync.ps1 in <project>/.vscode/.
+  // Run a task: Ctrl+Shift+P -> "Tasks: Run Task".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "UNO: sync current file",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\uno-sync.ps1",
+               "-Root", "${workspaceFolder}", "-Path", "${file}"],
+      "presentation": { "reveal": "silent", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "UNO: sync all",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\uno-sync.ps1",
+               "-Root", "${workspaceFolder}", "-All"],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "UNO: sync all + restart app",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\uno-sync.ps1",
+               "-Root", "${workspaceFolder}", "-All", "-Restart"],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "UNO: restart app",
+      "type": "shell",
+      "command": "adb",
+      "args": ["shell", "arduino-app-cli app restart user:servo_mvp"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "UNO: app status",
+      "type": "shell",
+      "command": "adb",
+      "args": ["shell", "arduino-app-cli app ps || arduino-app-cli app list"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "UNO: app logs",
+      "type": "shell",
+      "command": "adb",
+      "args": ["shell", "arduino-app-cli app logs user:servo_mvp"],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "UNO: port-forward UI (8000)",
+      "type": "shell",
+      "command": "adb",
+      "args": ["forward", "tcp:8000", "tcp:8000"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    }
+  ]
+}

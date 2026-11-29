@@ -1,0 +1,350 @@
+2026-10-28 b1758c04 fix: socketWrapper: add nullptr check in available()
+2026-10-28 814e33af hotfix: ventunoq: restore fan setting after flash
+2026-10-27 4c857b6c libraries: SocketWrapper: fix TLS reconnections
+2026-10-27 2ffab862 libraries: SocketWrapper: fix TLS credential list length and socket cleanup
+2026-10-27 d0a12d17 variants: ventunoq: enable dynamic interrupts
+2026-10-26 7286f2fa ci: package_core: do not install the SDK host tools
+2026-10-26 ea3be27f ci: package_core: do not archive the core and Zephyr .git folders
+2026-10-26 90a40348 ci: package_core: do not archive most .git folders in build-env
+2026-10-26 4f1425d0 ci: package_core: only archive the west workspace in build-env
+2026-10-26 df20bdd7 ci: do not use the Azure Ubuntu mirror for apt
+2026-10-26 6bdc1ebc ci: automatically re-run jobs failed on infrastructure issues
+2026-10-26 c1963caa socketWrapper: client: check sock_fd not null
+2026-10-23 54ab9138 sync-zephyr-artifacts: bump version to 0.2.4
+2026-10-22 40eece59 ci: compute loader memory usage from the linker map
+2026-10-22 b91be355 extra: ci_shared: reject meminfo files with zero-size regions
+2026-10-22 43339abd build(deps): bump github.com/klauspost/compress
+2026-10-20 89548ac0 libraries: Wire: define WIRE_HOWMANY
+2026-10-20 fa08905a zephyr-sketch-tool: bump version to 0.4.2
+2026-10-20 29cfdafb sync-zephyr-artifacts: bump version to 0.2.3
+2026-10-20 831405f1 variants: rw612: tune config and add TLS and Bluetooth support
+2026-09-28 86794483 variants: rw612: fix bluetooth by enabling MPU
+2026-10-20 dd8194f8 variants: rw612: reorganize config file
+2026-10-20 0398925a variants: nicla_vision: allow releasing the ToF
+2026-10-20 b4b877e2 boards: fix Zephyr HAL selection for frdm_rw612
+2026-10-16 e9a1e080 extra: move log_msg to a shared helper
+2026-10-19 571e4811 ci: overwrite artifacts on re-run attempts
+2026-09-30 6dc74ee1 loader: use correct ifdef for tls_credentials APIs
+2026-09-05 fd3ad55b loader: fix two latent USB and thread-name defects
+2026-10-19 53f0da15 loader: enable HWINFO, use Arduino legacy format on old boards
+2026-10-20 10cddbb5 libraries: camera: remove CameraDisplay example
+2026-10-19 d9958cfe extra: ci_generate_report: only list failed tests in summary
+2026-10-19 d31de76e extra: unoq: update Arduino_RouterBridge
+2026-10-19 63c3c3ee variants: leave halting debug disabled after OpenOCD flashing
+2026-10-19 bca578a2 variants: disable CONFIG_ASSERT on nano_matter and frdm_rw612
+2026-10-15 d5f8e406 loader: default to ARM_MPU=y, opt out per variant
+2026-10-15 333204d3 variants: enable ARM_MPU on nano33ble, nicla_sense and nano_connect
+2026-10-13 8788d3aa loader: enable stack protection and null pointer detection
+2026-10-16 68223d14 package_core: handle variants/include outside of CI packaging
+2026-10-16 bcf70cad extra/dedupe_includes.py: normalize includes.txt paths
+2026-10-13 6a01904b variant: portentac33: move bootloader compare to 0x400 and align write size
+2026-10-14 1dd3b48c variants: ventunoq: halt CPU during reset before flashing
+2026-10-14 cf856640 variants: unoq: halt CPU during reset before flashing
+2026-10-14 a3ece646 variants: ventunoq: fix LED matrix pins in digital-pin-gpios
+2026-10-14 7f277b93 variants: portenta_c33: fix D60 pin in digital-pin-gpios
+2026-10-14 745a2b02 cores: fix digital-pin-gpios duplicate check
+2026-10-02 48cfa2ce variants: ventunoq: add fdcan2 and fdcan3 to the available cans
+2026-10-01 b6e02f4e variants: ventunoq: defer spi and i2c init for pinmuxing
+2026-10-13 777cfb59 loader: turn off all board LEDs before blinking the error LED
+2026-10-08 76d503ff variants: giga: move camera DCMI to DMA2 stream
+2026-10-08 2602687e libraries: PDM: fix unused gain parameter warning
+2026-10-14 c1cd6e77 loader: blink error LED and abort on invalid sketch header
+2026-10-14 7ab68c42 loader: blink error LED on sketch load failures and crashes
+2026-09-30 c58ddfea variants: add error-led alias to Arduino boards
+2026-10-14 d322550c core: allow sketches to register USB vendor requests
+2026-10-13 d1565126 package_core: dedupe llext-edk includes in CI
+2026-08-21 f1d3eb98 extra/dedupe_includes.py: take variant names instead of directories
+2026-08-21 63d6b35f extra/dedupe_includes.py: update variant includes.txt after dedup
+2026-08-21 7fa61c38 extra: add dedupe_includes.py
+2026-10-08 4a3b036d ci: nicla_vision: fix CameraDisplay example skip path
+2026-10-08 14b41623 ci: test: build PDM library examples
+2026-09-25 1aa1037f boards: portentah7: support DMIC over SAI
+2026-10-06 61dba441 libraries: pdm: use new pinctrl api
+2026-08-17 4eb1f14c libraries: PDM: add Nano RP2040 Connect support
+2026-08-17 bb330a3f variants: nano_connect: add the PIO-based PDM microphone
+2026-07-25 8ae9a7a4 boards: H7: add other carrier pins to pin table
+2026-10-07 af7c89cb libraries: PDM: align RX slab buffer using SLAB_ALIGN
+2026-10-07 c45e7e42 libraries: PDM: detect controller from devicetree instead of board defines
+2026-10-07 5d0e286f libraries: PDM: make examples and recorder width/rate aware
+2026-10-07 fcf223cb libraries: PDM: add 24-bit sample type and rate/channel defines
+2026-09-25 835433d1 libraries: PDM: add saturating digital gain for Giga
+2026-09-25 944241e7 variants: nicla_vision: enable PDM microphone (DFSDM)
+2026-09-24 8c7d538e variants: giga: enable PDM microphone (DFSDM)
+2026-10-06 2ee73880 variant: nicla_vision: skip CameraDisplay example
+2026-10-06 6f0ed18e variant: giga: defer ST7701 panel init
+2026-10-06 b6e0f203 variant: portentah7: remove duplicated ltdc node
+2026-10-05 cdf435b9 docs(wifi): clarify serial bridge target and purpose
+2026-10-01 c1e381e3 core: F_CPU: add CMSIS compatibility to RP2040 boards
+2026-10-01 1d88029a Revert "cores: define F_CPU based on Zephyr DT nodes"
+2026-09-22 8c830360 libraries: OTA: wifi/eth sketch/loader update
+2026-09-22 979339d2 ota: implement ota for loader binary
+2026-09-23 4a433139 variants: ota: enable ota support
+2026-05-18 c5a2bafb loader: add ota support
+2026-09-30 aee163a5 libraries: SPI: begin cleanup
+2026-09-29 b3948204 libraries: Camera: add a camera to display example
+2026-09-29 91609c25 libraries: Camera: match stepwise format capabilities
+2026-09-21 d0622f17 variants: use a full DMA FIFO threshold for the camera
+2026-09-21 48034049 libraries: Camera: remove the Processing based raw bytes viewer
+2026-09-21 b1e0331b libraries: Camera: add a serial streaming example and host viewer
+2026-09-29 768831ae variants: portenta_c33: enable port_irq6 external interrupt
+2026-09-10 77cef499 cores: define F_CPU based on Zephyr DT nodes
+2026-09-28 e7a0e628 libraries: PDM: add PDMLevelMeter example
+2026-09-28 5d7b0683 libraries: pdm: removed reduntant check
+2026-09-28 dc2dd014 variant: nicla_vision: add missing gpio and align with legacy definition
+2026-09-21 6c76b5ca variants: ventuno_q: fix legacy SPI/I2C pin defines
+2026-09-21 3b72219e variants: uno_q: fix legacy SPI/I2C pin defines
+2026-09-21 cd82a5f4 variants: nano_33_ble_sense: fix legacy SPI/I2C defines and add RGB LED defines
+2026-09-21 fa2c3b09 variants: portenta_h7: fix legacy SPI/I2C defines and add RGB LED defines
+2026-09-21 fe2c1c88 variants: giga_r1: fix legacy SPI/I2C defines and add RGB LED defines
+2026-09-21 a947a095 variants: opta: add missing LED, relay, button and analog pin defines
+2026-09-25 1c02bb80 west.yml: use zephyr-arduino-v4.4.2 branch
+2026-09-21 44dfe51e extra: unoq: use Arduino_RPClite 0.3.1
+2026-09-21 caca9a9f variants: giga: portentah7: defer Zephyr display initialization
+2026-06-25 d0f725f1 net: SocketWrapper: Refactoring
+2026-09-17 9af049fc giga: fixup: Stale PGSERR error on boot
+2026-09-17 0d6f0269 variants: giga: enable ARM_MPU on giga
+2026-09-17 8fd6387f fix: Added openocd_cfg to the list of upload.artifacts
+2026-09-17 e72ef017 extra/build.sh: make EDK k_sleep()/k_busy_wait() external gnu_inline
+2026-09-16 0729864c cores: inline delay()/delayMicroseconds() with gnu_inline
+2026-09-16 b8fc82ea cores: give interrupts()/noInterrupts() C linkage
+2026-07-28 648f97e0 tools: ota: produce loader + sketch only bundle
+2026-09-11 8f21de3a ventunoq: tune 16-bit timer prescalers for low frequency PWM
+2026-09-08 8bd84b5b Ethernet: linkStatus: check for carrier
+2026-07-21 f67666fb loader: sketch_header: moved sketch header
+2026-08-26 b244b7b4 wire: ringbuf: reset ring buf in requestFrom
+2026-09-02 e8cbcd5f README: update for 1.0.0 release
+2026-09-01 1d617c99 libraries: WiFi: add documentation for esp32 reflash
+2026-08-31 b209a700 libraries: WiFi: add firmware version support
+2026-08-31 42b9e5c4 libraries/WiFi: Add SerialBridge example.
+2026-08-31 a3561310 variants/portentac33: Add coprocessor bridge config.
+2026-08-30 1e1ab46a Arduino_LED_Matrix: add missing include guard
+2026-08-25 b57d1f55 variants: portenta_c33: add mkr spi
+2026-08-28 668a6000 ventunoq: align to default main thread priority
+2026-08-28 e58d3a6b loader: export k_work cancel APIs
+2026-08-28 9b7e4feb cores: fix typo in main.cpp comments
+2026-08-28 87b7eaf6 gitignore: ignore generated files
+2026-08-27 3a30240a loader: fixups: fix ventunoq force reboot
+2026-08-27 9147360c extra/build.sh: Fix macOS build.
+2026-08-26 98b57f86 ventunoq: increase llext heap to align to other boards
+2026-08-26 5b3ac1b0 ventunoq: make all RAM available
+2026-08-25 a78278aa core: zephyrSerial.cpp compiler warning
+2026-08-25 2ce3c227 variants: nano connect: enable log-uarts
+2026-08-21 890d2ad2 artifacts: rename Q boards package
+2026-07-27 a5a96d5d west: pin cannectivity to known-good commit
+2026-05-28 9a50320a boards: introduce Arduino VentunoQ
+2026-05-28 b710ef58 usb: allow class reordering
+2026-08-24 8bf9c0e7 platform: force non-executable stack on sketch link
+2026-08-24 a1298816 portenta_h7: filter lvgl warnings in LVGLDemo sample of Arduino_Video
+2026-08-16 3e2323ec portentah7: Make sure it has CONFIG_VIDEO_GC2145 enabled
+2026-08-14 76329ece boards: giga/portentah7; change dmas to use 1 not 0
+2026-08-21 6880976a giga: filter lvgl warnings in LVGLDemo sample of Arduino_Video
+2026-08-21 34465ba7 ci_collect_data: filter known warnings from CI results
+2026-08-05 a4e24e13 treewide: replace FIXED_PARTITION_ID with PARTITION_ID
+2026-08-20 2e9cd5da libraries: fix warnings
+2026-06-26 c40b21a5 cores/arduino: fix warnings
+2026-06-26 f338ba28 ci: fix: restore warning squash for CI builds
+2026-08-11 b0e18fb0 platform: add prebuild hook to check for binaries
+2026-08-14 182402c1 ci: cache west downloads in package_core workflow
+2026-08-18 4847086f ci: increase timeouts
+2026-08-17 08acf4a5 zephyrSerial: map nodes to SerialUSB as well as SerialX
+2026-08-17 af2de8ac zephyrSerial: make ARDUINO_ROUTER higher priority than SERIALUSB
+2026-08-18 a7fdd469 cores: arduino: USB: always define a SerialUSB object
+2026-06-04 572d998f stm32: fix analogReference implementation
+2026-08-17 10d59c7b loader: remove obsolete references to old device stack
+2026-06-10 8c5c30a6 SerialUSB: sligtly delay freshly opened port
+2026-06-10 40abc1f7 Serial: increase default ringbuffer size to 1024
+2026-08-15 527709e3 llext_export: exporting getentropy
+2026-07-24 e8b4127a SerialUSB: Use base write() overloads to fix Serial.write("str") compilation.
+2026-08-14 205d6f78 Revert "temp: ci: pre-install matching arm-zephyr-eabi toolchain for sketch tests"
+2026-08-14 1af24ce3 fix: pass CI_BUILDS_URL to compile-sketches action as source-url
+2026-08-14 0a1907d9 arduino_api: copy extracted API files to cores/arduino/api if missing
+2026-08-13 61e18898 loader: use DT_PARTITION_ADDR for the sketch base address
+2026-08-07 16295196 llext_export: libc: exporting gettimeofday
+2026-08-10 40edb82a giga: enable SDIO settle delay for WiFi
+2026-08-05 eb85e4d7 net: ethernet: fixing ethernet initialization
+2025-11-25 ec541e12 unoq: add usb mode animation for PCB revD
+2026-08-06 c7c84947 variants: nano connect: use mapped partion
+2026-08-05 14eb6b48 loader: use non-deprecated PARTITION_ID macro
+2026-07-28 7e843a84 temp: ci: pre-install matching arm-zephyr-eabi toolchain for sketch tests
+2026-07-31 293f6145 llext: export __xpg_strerror_r from firmware to shrink network/TLS sketches
+2026-07-31 76b787ba fix: keep picolibc formatted I/O out of the sketch llext
+2026-07-29 ec7d4c3d Kconfig: require PINCTRL_KEEP_SLEEP_STATE for ARDUINO_API
+2026-06-25 7fea2f24 platform: disable extern TLS init to fix errno llext load (toolchain 1.0.1)
+2026-06-25 0e3eeea1 fix: keep C++ exception/unwinder code out of sketch llext so it loads
+2026-06-25 d877e099 boards.txt: use toolchain 1.0.1
+2026-06-04 84e23ce4 core: update sdk to 1.0.1
+2026-07-28 8c85d034 overlay: nicla_vision: rename gpioz to gpio_invalid to avoid conflicts
+2026-07-30 66a798c1 libraries: camera: nicla_vision: update for 4.4
+2026-07-28 f7ebaa87 conf: nicla_vision: video fixes for 4.4+
+2026-07-28 44b6b89d overlay: nicla_vision: fix deferred init dependencies
+2026-06-19 0faca68d overlay: portentac33: set ethernet deferred-init
+2026-06-03 c1b4c4f8 overlay: portentac33: fix iic nodes clock frequency
+2026-06-03 9c4860bf overlay: giga: fix deferred-init dependencies
+2026-05-29 24c4469f overlay: portentah7: fix deferred-init dependencies
+2026-06-19 a503a96b conf: all: fix BLE configuration
+2026-06-19 66cb4aa8 conf: all: update MBEDTLS configs to use PSA CRYPTO
+2026-06-19 d36357ec overlay: portentah7: switch from 565 to 888 pixel format
+2026-05-29 93dd78ff frdm_rw612: fix for 4.4+
+2026-05-29 c554380d loader: change llext mem relocation
+2026-02-26 4456746a variants: unoq: fix removed scratch_partition
+2026-03-16 eb3852b2 ZephyrUDP: use zsock_close()
+2026-02-26 d58a9e26 libraries: SocketWrapper: support errno in read
+2026-02-26 169ac8d9 libraries: SocketWrapper: fix broken posix api
+2026-08-14 e0d5eff4 core: rename NODE_SELECTED macro to PINCTRL_NODE_SELECTED
+2026-07-20 f7ccf6e8 fix: only define pinctrl for nodes with a pinctrl-0 property
+2026-08-12 161bef41 artifacts: bump to use newest tools
+2026-07-28 571ced89 conf: all: fix legacy CONFIG_POSIX
+2026-08-06 6e22bee9 loader: rename USB helpers to avoid clashing with Zephyr API
+2026-08-06 709d7bc3 loader: usb_next: disable usb before jumping to sketch
+2026-08-06 9a1b6872 loader: usb: exclude router-serial boards from ZARD_FIRST_SERIAL_IS_SERIALUSB
+2026-01-08 fd8663f2 conf: all: switch to USB_NEXT
+2026-01-08 ad9be2e3 camera: stm32: use Z_GENERIC_SECTION macro to allocate buffer on SDRAM
+2026-01-08 7f342af0 wifi: airoc: rename wifi_nvram_image.h to wifi_nvram_image_data.h
+2026-05-28 cb0a4c6d west.yml: add new tf-psa-crypto dependency
+2026-01-08 628ba0ac west.yml: use zephyr-arduino-v4.4.1 branch
+2026-08-13 0e55a6ef README: whitespace cleanup
+2026-08-12 980abd06 build(deps): bump github.com/ulikunitz/xz
+2026-08-12 6eda3a0e package_core: ignore dependabot branches for publish and ci-builds
+2026-08-12 964f3db9 commit_check: adjust rules for dependabot compliance
+2026-08-11 f2fe70aa stm32h7: i2c: enabling timings eval at runtime
+2026-07-21 4f65d362 fix(build): preserve quoted west_args with spaces
+2026-08-11 f8333943 portentac33: add missing wait-for-device argument to loader flash
+2026-08-11 965e2a39 platform: add {sketch.args.with/without_loader}
+2026-08-11 b8687c9e platform.txt: scripting-tools refactor, no change
+2026-08-10 d72adc36 loader: ignore VERSION file
+2026-08-10 77406a7d get_core_version: use lowercase letters in timestamp
+2026-08-05 7b3c2ff2 overlay: portentah7: match mbed Serial pin mapping, add UART7/UART8
+2026-07-29 da15b1d2 variants: partitions: add missing partition label
+2026-06-29 a1904ab4 cores/arduino/api: download the Arduino API as a blob
+2026-06-26 01e5fcd4 libraries: camera: user buffer allocation
+2026-05-05 7738dbf9 variant: nicla_vision: enable camera in config and defer node initialization
+2026-05-05 46bb3f14 libraries: camera: do not wait for buffer allocation
+2026-07-29 12e9f9bf bootstrap.sh: check required tools are installed before running
+2026-07-28 ffc01cee ci: package_core: do not execute further steps if restore-env fails
+2026-07-28 57223906 bootstrap.sh: skip initializing west if .west already exists
+2026-06-29 058f7f44 boards.txt: specify per-board Zephyr toolchain
+2026-06-29 f980f025 boards: fix redundant build properties for nano_connect
+2026-07-28 629ff60e get_core_version: add 'g' before commit hash in version string
+2026-07-10 747ef222 gh-pr-url: get the package index URL for a PR
+2026-07-08 730e737f ci: add timeouts to some steps to detect network issues early
+2026-06-26 c7546b2c ci: prepare package index JSON for this PR
+2026-07-13 1c104b6f get_core_version: add date-time to PR version codes
+2026-06-25 a01712d1 ci: use latest ci-builds JSON as a reference
+2026-06-26 8dd8171b ci: refact: export build environment variables early
+2026-06-25 16fb4f5d ci: fix: use base_ref to get the target branch
+2026-07-28 2e77eaba loader: exports: add missing float (32-bit) AEABI helpers
+2026-07-27 297b93ff README: add link to Help Center article
+2026-07-24 86b8b8b5 docs: README phrasing tweak
+2026-07-24 b57ba26b platform: remove BETA label
+2026-07-24 bf74a566 json: remove BETA label
+2026-07-22 179f1191 README.md: cleanup and update for stable releases
+2026-07-23 f8cdd082 loader: enable heap-based dynamic thread stacks
+2026-07-21 3b298e6a boards.txt: USB cleanup
+2026-07-01 acb8d8f6 boards: switch to zephyr pids
+2026-07-21 fbb58887 boards.txt: fix invalid USB VID/PIDs
+2026-06-30 4eb6af01 boards.txt: remove dfu-specific data from boards not using it
+2026-07-16 2d153114 platform: convert picotool for automatic loader reflash
+2026-07-16 85288b2d platform: convert dfu-tool for automatic loader reflash
+2026-07-08 0a8c83a8 platform: automatic loader reflash for bossac USB boards
+2026-07-15 fc600c7d boards: c33: add feedback on bootloader reflash ok
+2026-07-15 5a85971d boards: c33: update bootloader binary
+2026-07-09 fdcb9be3 platform: add upload.artifacts variables, cleanup
+2026-04-17 ecb59dc8 usb: pass Zephyr core version in USB descriptor as iConfig
+2026-07-08 d0f9b72d build.sh: store per-board and global build version
+2026-07-08 1cb49bd0 build.sh: support writing to platform.local.txt
+2026-07-08 4c6b12da get_core_version.sh: export components to Zephyr VERSION file
+2026-07-08 7c12faba get_board_details.sh: add proper escaping to input fields
+2026-07-14 01ff44b7 tools: require arduino/scripting-tools 0.0.7
+2026-07-09 f388a113 unoq: silence bogus error if loader/sketch needs reflashing
+2026-07-08 e7a9132b llext: export gmtime
+2026-07-08 ae534659 docs: correct typos and improve clarity in documentation files
+2026-06-24 d8204247 docs: update Libraries section of the README file
+2026-06-30 21d2bee8 variant: portentac33: fix net tcp stack size
+2026-06-30 ff7cf379 fix(tools/sync-zephyr-artifacts): update xz dependency to v0.5.15
+2026-05-15 a40ccdf6 build(deps): bump tools/sync-zephyr-artifacts deps
+2026-06-30 5d2d309b json: unoq: update Arduino_RouterBridge to 0.4.3
+2026-06-30 eeb36b6a libraries: Storage: set architectures to zephyr_main
+2026-06-30 5ff093b9 libraries: Wire: add library.properties
+2026-06-30 64ce91b1 libraries: SocketWrapper: add library.properties
+2026-06-30 67837072 libraries: SPI: add library.properties
+2026-06-30 3642f399 libraries: RTC: add library.properties
+2026-06-30 7ed38a8d libraries: CAN: add library.properties
+2026-06-30 b438faef libraries: Zephyr_SDRAM: fix url and paragraph
+2026-06-30 e872b539 libraries: PDM: fill in paragraph and url
+2026-06-30 d6a1404c libraries: Camera: fix url and architectures metadata
+2026-06-30 2b0d6a4a libraries: Arduino_LED_Matrix: set author and maintainer to Arduino
+2025-10-30 07fff004 libraries: WiFi: implement scan() functionality.
+2026-06-29 81f734eb ci: exclude FlashFormat/4343WA1_bin.h from format check
+2026-06-29 449a40d9 examples: FlashFormat: add step to load Wi-Fi firmware
+2026-06-29 f8070519 loader: blobs: cast firmware data ptr for C++ compatibility
+2026-06-24 324521a7 docs: add instructions to flash WiFi firmware on boards using CYW4343W
+2026-06-26 71b6d157 variants/arduino_portenta_c33: Enable SD card.
+2026-01-19 48a87e97 pdm: nano33ble: added support for pdm via PDM library
+2026-06-24 5c0759db ci: nano33ble: Add sensor libraries
+2026-06-24 1a8c872d socketWrapper: TLS: add warning about certificate bundle
+2026-04-30 f80c2716 libraries/Storage: Add SD card example.
+2026-04-24 10bfd8f1 variants/arduino_portenta_h7: Enable SD card.
+2026-06-22 af88df6a ci: rp2040: add test setup
+2026-04-29 0a9a43d2 loader: exports: skip SystemCoreClock on RP2040
+2026-04-29 47801fbb libraries: spi: skip re-init on nano_connect when already ready
+2026-01-26 01953b48 variants: add arduino_nano_rp2040
+2026-06-22 32c449d8 llext: add naked trampoline ABI helpers for armv6
+2026-06-19 21126153 net: socket_wrapper: fix connect with IpAddress
+2026-01-08 6225af8c overlay: stm32: rename dummy gpioz to gpiozz
+2026-06-22 ff46bc86 conf: opta: remove CONFIG_MAX_THREAD_BYTES
+2026-06-22 4084aad6 conf: nicla_vision: remove CONFIG_MAX_THREAD_BYTES
+2026-06-19 f9c49790 conf: portentah7: remove CONFIG_MAX_THREAD_BYTES
+2026-06-22 129282ce variants: align and reduce network stack size across variants
+2026-01-09 ddc81858 overlays: fix formatting of zephyr udc0 nodes
+2026-06-18 83eb5072 build: silence some warnings for Zephyr sketch builds
+2026-06-17 150ebcce ci: move board-specific fetches to per-variant test_setup.sh
+2026-06-17 ba3d2afe ci: replace skip_these_examples.txt with per-variant test_setup.sh
+2026-06-17 78429671 ci: split test list generation into fetch and apply phases
+2026-06-17 a14a1ba8 tools: zephyr-sketch-tool: bump go version for binary.Encode
+2026-06-15 30cbbfd0 ci: enable Arduino_Video testing
+2026-06-16 79d1c32b stm32h7: increase user sketch partition to fill available Flash
+2026-06-12 1467ed70 variants: allow mbedtls buffer lazy allocation
+2026-06-12 c9ec9b1f SocketWrapper: SSLClient: allow custom mbedtls init function
+2026-06-11 dbc1e174 nano33ble: fix: set upload offset to compensate for bootloader partition
+2026-06-11 3d92327c build.sh: add support for upload offset
+2026-06-12 4b2a8515 SocketWrapper: add Arduino include
+2026-06-12 45a766b2 unoq: increase llext heap to 256k
+2026-06-12 73f64e1d openocd: use variants scripts to flash sketch and loader when needed
+2026-06-12 a69364ed nano_matter: add openocd scripts to flash sketch and loader
+2026-06-12 d10dbfce nicla_sense: add openocd scripts to flash sketch and loader
+2026-06-11 e3d703dd artifacts: require bin2uf2
+2026-06-10 f6ca98c8 artifacts: require zephyr-sketch-tool 0.4.0
+2026-06-10 959d551b ci: hotfix: fix job name for package_tool
+2026-06-03 568b7f72 wifi: improve status function
+2026-06-10 39ee4e46 ci: hotfix: fix artifact name for tools
+2026-05-14 1aeefdfe tools: sketch: build .ota update files
+2026-04-29 8bed8802 wifi: firmwareVersion return value
+2026-04-29 29d50edd wifi: bring up net_if if down in begin
+2026-04-29 764ca8e8 net_iface: virtual disconnect method + wifi
+2026-04-29 99a1749d wifi: adding logging utility
+2026-03-31 d0ccce9d unoq: restore main thread priority to 14
+2026-05-14 8dcdb5a9 variant: nicla_sense: set adc and i2c deferred-init
+2026-05-05 a2e626b0 nicla-sense: enabling PWM and add PWM description in DT
+2026-05-29 056fafc6 libraries: improve deferred init support for Camera and Ethernet
+2026-06-06 1039c985 nicla sense: rename board from niclasense to nicla_sense
+2026-04-17 2f5b08cf unoq: flash bootloader only if really needed
+2026-06-04 7248c805 ci: improve robustness of GH API calls
+2026-05-29 b02a770c core: pinctrl: include device dependencies in deferred init
+2026-06-03 21da2d3a nicla_sense: skip ArduinoBLE examples test
+2026-05-28 e52c8a73 ci: dependabot: fully automate config generation
+2026-05-28 ef1d62d4 ci: dependabot: (hotfix) use proper package-ecosystem
+2026-05-28 fbaedebd ci: dependabot config: weekly check, one PR for everything
+2026-03-31 a30932dc gen_provides: export per-variant TLS symbol offsets to sketches
+2026-03-31 1febea2b gen_provides: make no matching symbols just a warning
+2026-05-15 6f631b87 cores: unoq: Maybe add Serial3
+2026-05-18 643f991c variants: examples: update known_example_issues
+2026-05-06 2407dc83 libraries: RTC: add isRunning interface
+2026-04-23 3ea73075 libraries: RTC: public interface and example cleanup
+2026-04-14 cf5b6c47 variant: nicla sense: skip ble test
+2026-04-14 14e7ccec loader: default CONFIG_LLEXT_STORAGE_WRITABLE=n
+2026-02-26 f1e0f6ac platform: use Zephyr machine flags (-msomething)
+2026-04-15 cc4c8025 core: enable use of zephyr-check-size
+2026-02-13 978b16c6 boards.txt: auto-generate build-specific properties in boards.local.txt
+2026-04-27 b7b1491f net_iface: dhcpv4: use dhcp restart
+2026-04-27 392efa69 net_if: begin fixing issues
+2026-04-27 78a49f3f net_iface: removed event handler

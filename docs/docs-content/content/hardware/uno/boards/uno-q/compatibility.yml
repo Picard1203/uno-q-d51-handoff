@@ -1,0 +1,30 @@
+software:
+  - app-lab
+  - arduino-ide
+  - arduino-cli
+  - cloud-editor
+hardware:
+  boards: ~
+  carriers: ~
+  shields: 
+    - 4-relays-shield
+    - motor-shield-rev3
+    - spe-shield
+    - 9-axis-motion-shield
+    - uno-media-carrier
+  accessories:
+    - bughopper
+    - usb-c-power-supply-65w
+  modulino-nodes:
+    - modulino-buttons
+    - modulino-buzzer
+    - modulino-distance
+    - modulino-joystick
+    - modulino-knob
+    - modulino-latch
+    - modulino-light
+    - modulino-matrix
+    - modulino-movement
+    - modulino-pixels
+    - modulino-thermo
+    - modulino-vibro
