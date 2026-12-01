@@ -117,7 +117,7 @@ Other probe observations:
 
 ---
 
-## 3. Cause 1 — the shield has no 5V without USB-C (hardware, board revision C)
+## 3. Cause 1 — the shield has no 5V without USB-C (hardware; our rev C boards likely have the old design — measurement decides)
 
 ### 3.1 Evidence chain
 1. **Arduino changed the UNO Q schematic on 4 Nov 2026, exactly at the shield's 5V pins** **[verified]**.
@@ -125,17 +125,27 @@ Other probe observations:
    - **Before** (`59d682b7^`), schematic sheet "IO": **JANALOG pin 5 ("5V") = `5V_USB_VBUS`; JSPI (ICSP) pin 2 = `5V_USB_VBUS`**. That is the same net as the USB-C connector's VBUS pins, on the connector side of Schottky D2801.
    - **After:** both are `5V_SYS` (the diode-OR of USB VBUS and the VIN buck output).
    - Both PDFs are in `docs/uno-q_downloads_history/` (OLD_revC… and NEW_revD…).
-2. **Which design is our board?** **[verified]**
-   - The old CAD set's schematic source is named `IMOLA_DVTC_WNC_BB_20250930.DSN` ("DVT-C"). It contains the note text "48DMVQAD1_SGCJV change to 0402", which ties it to PCB revision **SGCJV**.
-   - The old CAD set's board file was `48DMVQAD1.SGBJV` (2025/07/30).
-   - The new CAD set (published 4 Nov 2026) is `48DMVQAD1.SGDJV`: netlist `48DMVQAD1_SGDJV-20250922_1010.ipc`, board file `20261103_UNOQ.brd` with internal date 2025/11/27.
-   - **Our board is SGCJV, the revision the old schematic describes.** The third letter of the code is the revision: B → C → D.
+2. **Which design is our board? [inferred — NOT proven by documents; re-checked 1 Dec 2026]**
+   - Arduino never names board revisions "C" or "D" in any published file. The letters come only from PCB codes: `48DMVQAD1.SG?JV`, third letter = revision (B → C → D). Our boards are printed `SGCJV 2025/08/14` (+ `2536`).
+   - **Published files and what they show (all checked again 1 Dec 2026):**
+     | File (docs-content) | Published | PCB code inside | Header 5V pin (JANALOG 5, JSPI 2) |
+     |---|---|---|---|
+     | Schematic PDF, launch version (25 pages, sheets dated 01/10/2025) | 7 Oct 2025 → 4 Nov 2026 | none | `5V_USB_VBUS` |
+     | Schematic PDF, Nov 2026 version, **pages 1–24** (title `IMOLA_DVTC_WNC_BB_20250930`, sheets dated 30/09/2025) | 4 Nov 2026 | note on sheet 22 (power): "DVT use 01005 / 48DMVQAD1_SGCJV change to 0402" (resistor R2808) | `5V_SYS` |
+     | Same Nov 2026 PDF, **pages 25–49** | 4 Nov 2026 | none | `5V_USB_VBUS` — this is the launch schematic again, token-for-token identical |
+     | CAD zip, launch version | 7 Oct 2025 → 4 Nov 2026 | gerbers/drill `48DMVQAD1_SGB-20250729…` (rev **B**); `IMOLA_DVTC_WNC_BB_20250930.DSN` added 9 Apr 2026 (contains the same SGCJV note) | DSN is OrCAD binary, not parsed |
+     | CAD zip, Nov 2026 version | 4 Nov 2026 | netlist `48DMVQAD1_SGDJV-20250922_1010.ipc` (rev **D**) | `5V_SYS` (netlist parsed) |
+   - So: **rev B files and the launch schematic → `5V_USB_VBUS`; rev D netlist → `5V_SYS`. No file states which one rev C (our boards) has.** The SGCJV note only says the 5V_SYS schematic was edited after SGCJV existed; it does not say rev C already had the 5V change.
+   - The file names `OLD_revC-DVTC…` / `NEW_revD-SGDJV…` in `docs/uno-q_downloads_history/` are labels I gave when downloading. "OLD" = launch version, "NEW" = Nov 2026 version. The "revC" in the old name is an assumption.
+   - What points to rev C = `5V_USB_VBUS`: our symptom (shield dead without USB-C), the forum reports (item 5) from boards bought Dec 2025, and per1234's "initial batch that had a different hardware design" (item 6). What points the other way: nothing direct. **Only the measurement below decides.**
 3. The **Ethernet Shield 2 takes its +5V from header pin 5 and ICSP pin 2** (shield schematic, `docs/Ethernet-Shield-2_A000024_schematic.pdf`) **[verified]**.
 4. Datasheet revision log: rev 15 (26 Aug 2026) "Update 5 V power pin (5V_SYS) input option on JANALOG, JMISC, JSPI" **[verified]**.
 5. Forum: "No voltage on 5V pin when powered via VIN" (madderhatter, 28 Dec 2025, 12V on VIN, 0V on the 5V pin). Also "Power supply problems" (sir_robert: "The 5V pin on JANALOG and JMISC are 5V_USB_VBUS … the 5V buck is never sent to the 5V USB net") **[verified, forum]**.
 6. Arduino forum moderator per1234 on `arduino/linux-qcom` issue #2 (2 Oct 2026): "with the exception of an initial batch that had a different hardware design", and the schematic and board files need updating **[verified]**.
 7. Bench results S2, S5, B1 and B2 match exactly: the board keeps running (it has VIN) while the shield loses power the moment USB VBUS goes away **[verified]**.
 
+**[open] Decisive tests (Eyal + hardware engineer):**
+- **Unpowered continuity test (safest, no power needed):** board fully unpowered, shield removed. Multimeter beep/ohms between the JANALOG "5V" header pin and a USB-C VBUS pin (connector pins A4/B4/A9/B9, or a VBUS capacitor next to the connector). About 0 Ω → header 5V is `5V_USB_VBUS` (old design). Open → new design (`5V_SYS`); confirm with continuity to the cathode side of D2801/D2803.
 **[open] Decisive measurement (Eyal, planned 30 Nov):** VIN 12V only, USB-C unplugged. Multimeter on JANALOG 5V pin → GND and ICSP pin 2 → GND.
 - Expected about 0V. With USB-C plugged in: about 5V.
 - If it reads about 4.5–5V on VIN only, cause 1 is **wrong**. Stop and re-examine.
